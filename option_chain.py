@@ -80,9 +80,18 @@ def fetch_option_chain(symbol):
     print(f"{symbol}: {len(output)} strikes saved to {filename}")
 
 if __name__ == "__main__":
+    success_count = 0
+
     for symbol in SYMBOLS:
         try:
             fetch_option_chain(symbol)
+            success_count += 1
+
         except Exception as error:
             print(f"{symbol} ERROR: {error}")
-          
+            raise
+
+    if success_count != len(SYMBOLS):
+        raise RuntimeError("Some option chain files were not created")
+
+    print("ALL OPTION CHAIN FILES CREATED SUCCESSFULLY")
