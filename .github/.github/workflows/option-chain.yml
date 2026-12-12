@@ -26,8 +26,8 @@ jobs:
         run: pip install requests
 
       - name: Fetch Option Chain
-        run: python option_chain.py
-
+        
+run: python test_nse.py
       - name: Save CSV Files
         run: |
           git config user.name "github-actions[bot]"
