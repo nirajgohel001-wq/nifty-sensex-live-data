@@ -1,0 +1,35 @@
+name: MCX 6M 12M EMA
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install packages
+        run: pip install pandas numpy
+
+      - name: Generate EMA files
+        run: python mcx_6m_12m_ema.py
+
+      - name: Save output files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add MCX_6M_EMA.csv MCX_12M_EMA.csv
+          git diff --cached --quiet || git commit -m "Update MCX EMA files"
+          git push
+          
