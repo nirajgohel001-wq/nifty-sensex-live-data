@@ -1,17 +1,34 @@
+import sys
 import mcxlib
-import pandas as pd
 
-print("Fetching MCX CRUDEOILM Option Chain...")
+COMMODITY = "CRUDEOILM"
+EXPIRY = "16DEC2026"
 
-df = mcxlib.get_option_chain(
-    commodity="CRUDEOILM",
-    expiry="16DEC2026"
-)
+print("Testing MCX Option Chain")
+print("Commodity:", COMMODITY)
+print("Expiry:", EXPIRY)
 
-if df is None or df.empty:
-    raise Exception("MCX returned no option chain data")
+try:
+    df = mcxlib.get_option_chain(
+        commodity=COMMODITY,
+        expiry=EXPIRY
+    )
 
-df.to_csv("mcx_crudeoilm_option_chain.csv", index=False)
+    if df is None or df.empty:
+        print("ERROR: MCX returned no data for CRUDEOILM.")
+        sys.exit(1)
 
-print("SUCCESS: MCX Option Chain downloaded")
-print(df.head())
+    print("SUCCESS: Data received")
+    print("Columns:", list(df.columns))
+    print(df.head(10).to_string(index=False))
+
+    df.to_csv(
+        "mcx_crudeoilm_option_chain.csv",
+        index=False
+    )
+
+    print("Saved: mcx_crudeoilm_option_chain.csv")
+
+except Exception as error:
+    print("FETCH FAILED:", repr(error))
+    sys.exit(1)
