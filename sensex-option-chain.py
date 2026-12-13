@@ -18,9 +18,8 @@ def main():
 
     # BSE SENSEX index code
     params = {
-        "scrip_cd": "1"
+    "scrip_cd": "999920"
     }
-
     response = session.get(
         URL,
         params=params,
